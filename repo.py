@@ -76,8 +76,7 @@ class DTLRepo:
 
         for folder in [vendor for vendor in vendor_dirs if not vendors or vendor.casefold() in vendors]:
             if folder.casefold() != "testing":
-                discovered_vendors.append({'name': folder,
-                                           'slug': self.slug_format(folder)})
+                discovered_vendors.append({'name': folder})
                 for extension in self.yaml_extensions:
                     files.extend(glob(base_path + folder + f'/*.{extension}'))
         return files, discovered_vendors
@@ -93,7 +92,7 @@ class DTLRepo:
                     continue
                 manufacturer = data['manufacturer']
                 data['manufacturer'] = {
-                    'name': manufacturer, 'slug': self.slug_format(manufacturer)}
+                    'name': manufacturer}
 
                 # Save file location to resolve any relative paths for images
                 data['src'] = file
